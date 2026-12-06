@@ -1,0 +1,24 @@
+    layer    | rows | ids 
+-------------+------+-----
+ stg         |  400 | 400
+ ods         |  400 | 400
+ scd_all     |  400 | 400
+ scd_current |  400 | 400
+(4 rows)
+
+ ids_with_several_current 
+--------------------------
+                        0
+(1 row)
+
+ overlapping_intervals 
+-----------------------
+                     0
+(1 row)
+
+ id | status |  location_name   |       dbt_valid_from       | dbt_valid_to 
+----+--------+------------------+----------------------------+--------------
+  1 | Alive  | Citadel of Ricks | 2026-12-06 17:28:14.933141 | 
+  8 | Dead   | Citadel of Ricks | 2026-12-06 17:28:14.933141 | 
+(2 rows)
+

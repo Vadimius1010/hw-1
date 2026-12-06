@@ -1,5 +1,7 @@
 # ДЗ-1. ETL: Rick and Morty API → Postgres
 
+Продолжение этого пайплайна — в [hw_2](hw_2/README.md): Airflow, слои STG/ODS, инкрементальная загрузка, dbt и SCD2.
+
 Разовый пайплайн: Jupyter Notebook забирает персонажей из публичного REST API и записывает их в Postgres.
 
 ## Источник

@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "Rick Sanchez",
+    "status_before": "Alive",
+    "status_after": "Dead",
+    "location_before": "Citadel of Ricks",
+    "location_after": "Earth (Homework Dimension)"
+  },
+  {
+    "id": 8,
+    "name": "Adjudicator Rick",
+    "status_before": "Dead",
+    "status_after": "Alive",
+    "location_before": "Citadel of Ricks",
+    "location_after": "Earth (Homework Dimension)"
+  }
+]

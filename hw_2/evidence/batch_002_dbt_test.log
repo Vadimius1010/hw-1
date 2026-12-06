@@ -1,0 +1,37 @@
+[2026-12-06T17:28:28.812+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-06T17:28:28.819+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: characters_etl.dbt_test hw2_batch_002 [queued]>
+[2026-12-06T17:28:28.821+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: characters_etl.dbt_test hw2_batch_002 [queued]>
+[2026-12-06T17:28:28.821+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 3
+[2026-12-06T17:28:28.824+0000] {taskinstance.py:2907} INFO - Executing <Task(_PythonDecoratedOperator): dbt_test> on 2026-12-06 17:28:23+00:00
+[2026-12-06T17:28:28.826+0000] {standard_task_runner.py:72} INFO - Started process 385 to run task
+[2026-12-06T17:28:28.828+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'characters_etl', 'dbt_test', 'hw2_batch_002', '--job-id', '10', '--raw', '--subdir', 'DAGS_FOLDER/characters_etl.py', '--cfg-path', '/tmp/tmpgznfg0ak']
+[2026-12-06T17:28:28.828+0000] {standard_task_runner.py:105} INFO - Job 10: Subtask dbt_test
+[2026-12-06T17:28:28.845+0000] {task_command.py:467} INFO - Running <TaskInstance: characters_etl.dbt_test hw2_batch_002 [running]> on host dcd3d2ff22f0
+[2026-12-06T17:28:28.876+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='characters_etl' AIRFLOW_CTX_TASK_ID='dbt_test' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T17:28:23+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='hw2_batch_002'
+[2026-12-06T17:28:28.877+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-06T17:28:29.727+0000] {logging_mixin.py:190} INFO - 17:28:29  Running with dbt=1.9.8
+17:28:29  Registered adapter: postgres=1.9.1
+17:28:29  Found 2 models, 1 snapshot, 6 data tests, 2 sources, 435 macros
+17:28:29  
+17:28:29  Concurrency: 2 threads (target='dev')
+17:28:29  
+17:28:29  1 of 4 START test not_null_characters_id ....................................... [RUN]
+17:28:29  2 of 4 START test not_null_characters_name ..................................... [RUN]
+17:28:29  1 of 4 PASS not_null_characters_id ............................................. [PASS in 0.02s]
+17:28:29  3 of 4 START test not_null_characters_status ................................... [RUN]
+17:28:29  2 of 4 PASS not_null_characters_name ........................................... [PASS in 0.02s]
+17:28:29  4 of 4 START test unique_characters_id ......................................... [RUN]
+17:28:29  3 of 4 PASS not_null_characters_status ......................................... [PASS in 0.03s]
+17:28:29  4 of 4 PASS unique_characters_id ............................................... [PASS in 0.03s]
+17:28:29  
+17:28:29  Finished running 4 data tests in 0 hours 0 minutes and 0.09 seconds (0.09s).
+17:28:29  
+17:28:29  Completed successfully
+17:28:29  
+17:28:29  Done. PASS=4 WARN=0 ERROR=0 SKIP=0 TOTAL=4
+[2026-12-06T17:28:29.727+0000] {python.py:240} INFO - Done. Returned value was: batch_002
+[2026-12-06T17:28:29.736+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-06T17:28:29.736+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=characters_etl, task_id=dbt_test, run_id=hw2_batch_002, execution_date=20261206T172823, start_date=20261206T172828, end_date=20261206T172829
+[2026-12-06T17:28:29.785+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-06T17:28:29.799+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-06T17:28:29.799+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

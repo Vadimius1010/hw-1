@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: characters
+    description: Актуальный типизированный персонаж. Одна строка на id.
+    columns:
+      - name: id
+        tests: [unique, not_null]
+      - name: name
+        tests: [not_null]
+      - name: status
+        tests: [not_null]
+  - name: characters_bad
+    description: Намеренно испорченная выборка. Её unique-тест падает в отдельном DAG.
+    columns:
+      - name: id
+        tests: [unique, not_null]

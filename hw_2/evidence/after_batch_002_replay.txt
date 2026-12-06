@@ -1,0 +1,26 @@
+    layer    | rows | ids 
+-------------+------+-----
+ stg         |  828 | 826
+ ods         |  826 | 826
+ scd_all     |  828 | 826
+ scd_current |  826 | 826
+(4 rows)
+
+ ids_with_several_current 
+--------------------------
+                        0
+(1 row)
+
+ overlapping_intervals 
+-----------------------
+                     0
+(1 row)
+
+ id | status |       location_name        |       dbt_valid_from       |        dbt_valid_to        
+----+--------+----------------------------+----------------------------+----------------------------
+  1 | Alive  | Citadel of Ricks           | 2026-12-06 17:28:14.933141 | 2026-12-06 17:28:27.895282
+  1 | Dead   | Earth (Homework Dimension) | 2026-12-06 17:28:27.895282 | 
+  8 | Dead   | Citadel of Ricks           | 2026-12-06 17:28:14.933141 | 2026-12-06 17:28:27.895282
+  8 | Alive  | Earth (Homework Dimension) | 2026-12-06 17:28:27.895282 | 
+(4 rows)
+

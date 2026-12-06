@@ -1,0 +1,21 @@
+name: hw2
+version: 1.0.0
+config-version: 2
+profile: hw2
+require-dbt-version: [">=1.9.0", "<1.10.0"]
+model-paths: [models]
+snapshot-paths: [snapshots]
+macro-paths: [macros]
+clean-targets: [target, logs]
+
+vars:
+  batch_id: batch_001
+
+models:
+  hw2:
+    ods:
+      +schema: ods
+      +materialized: incremental
+    dq_demo:
+      +schema: dq
+      +materialized: view

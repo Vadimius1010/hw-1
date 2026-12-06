@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: stg
+    description: Сырые пакеты персонажей, загруженные задачей extract_to_stg.
+    schema: stg
+    tables:
+      - name: characters_raw
+  - name: dq
+    description: Временные строки для демонстрации падения проверки уникальности.
+    schema: dq
+    tables:
+      - name: bad_rows

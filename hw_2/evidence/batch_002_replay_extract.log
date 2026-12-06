@@ -1,0 +1,19 @@
+[2026-12-06T17:28:33.783+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-06T17:28:33.789+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: characters_etl.extract_to_stg hw2_batch_002_replay [queued]>
+[2026-12-06T17:28:33.791+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: characters_etl.extract_to_stg hw2_batch_002_replay [queued]>
+[2026-12-06T17:28:33.791+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 3
+[2026-12-06T17:28:33.795+0000] {taskinstance.py:2907} INFO - Executing <Task(_PythonDecoratedOperator): extract_to_stg> on 2026-12-06 17:28:32+00:00
+[2026-12-06T17:28:33.797+0000] {standard_task_runner.py:72} INFO - Started process 445 to run task
+[2026-12-06T17:28:33.799+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'characters_etl', 'extract_to_stg', 'hw2_batch_002_replay', '--job-id', '12', '--raw', '--subdir', 'DAGS_FOLDER/characters_etl.py', '--cfg-path', '/tmp/tmpikvb99l9']
+[2026-12-06T17:28:33.800+0000] {standard_task_runner.py:105} INFO - Job 12: Subtask extract_to_stg
+[2026-12-06T17:28:33.819+0000] {task_command.py:467} INFO - Running <TaskInstance: characters_etl.extract_to_stg hw2_batch_002_replay [running]> on host dcd3d2ff22f0
+[2026-12-06T17:28:33.850+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='characters_etl' AIRFLOW_CTX_TASK_ID='extract_to_stg' AIRFLOW_CTX_EXECUTION_DATE='2026-12-06T17:28:32+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='hw2_batch_002_replay'
+[2026-12-06T17:28:33.851+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-06T17:28:33.869+0000] {base.py:84} INFO - Retrieving connection 'hw2_postgres'
+[2026-12-06T17:28:33.877+0000] {logging_mixin.py:190} INFO - Пакет batch_002: в файле 428, было 428, стало 428, вставлено 0
+[2026-12-06T17:28:33.877+0000] {python.py:240} INFO - Done. Returned value was: batch_002
+[2026-12-06T17:28:33.886+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-06T17:28:33.886+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=characters_etl, task_id=extract_to_stg, run_id=hw2_batch_002_replay, execution_date=20261206T172832, start_date=20261206T172833, end_date=20261206T172833
+[2026-12-06T17:28:33.932+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-06T17:28:33.944+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-06T17:28:33.944+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
