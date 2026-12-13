@@ -6,13 +6,17 @@
 
 with raw as (
     select
-        character_id,
-        payload,
-        batch_id
-    from {{ source('stg', 'characters_raw') }}
+        distinct on (r.character_id) r.character_id,
+        r.payload,
+        r.batch_id
+    from {{ source('stg', 'characters_raw') }} r
     {% if is_incremental() %}
-    where batch_id = '{{ var("batch_id") }}'
+    left join {{ this }} current on current.id = r.character_id
+    where r.batch_id = '{{ var("batch_id") | replace("'", "''") }}'
+      and (current.id is null or r.batch_id > current.batch_id)
     {% endif %}
+    -- Fixed-width batch IDs encode source order, not arrival time.
+    order by r.character_id, r.batch_id desc
 ),
 
 typed as (

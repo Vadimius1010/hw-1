@@ -1,0 +1,13 @@
+# Use the HW2 pipeline with separate volumes and without its host ports.
+services:
+  postgres:
+    container_name: !reset null
+    ports: !reset []
+  airflow-db:
+    container_name: !reset null
+    ports: !reset []
+  airflow-scheduler:
+    container_name: !reset null
+  airflow-webserver:
+    container_name: !reset null
+    ports: !reset []

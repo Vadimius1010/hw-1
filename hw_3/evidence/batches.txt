@@ -1,0 +1,222 @@
+[2026-12-13T15:30:53.970+0000] {__init__.py:43} INFO - Loaded API auth backend: airflow.api.auth.backend.session
+                   |                |                   | data_interval_star |                   |          |                  | last_scheduling_de |                   |          |            |       
+conf               | dag_id         | dag_run_id        | t                  | data_interval_end | end_date | external_trigger | cision             | logical_date      | run_type | start_date | state 
+===================+================+===================+====================+===================+==========+==================+====================+===================+==========+============+=======
+{'batch_id':       | characters_etl | hw3_batch_001_179 | 2026-12-13         | 2026-12-13        | None     | True             | None               | 2026-12-13        | manual   | None       | queued
+'batch_001'}       |                | 7175852_69206     | 15:30:54+00:00     | 15:30:54+00:00    |          |                  |                    | 15:30:54+00:00    |          |            |       
+                                                                                                                                                                                                        
+hw3_batch_001_1797175852_69206: success
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+LOCK TABLE
+CREATE INDEX
+SELECT 400
+ALTER TABLE
+SELECT 400
+SELECT 82
+DELETE 0
+INSERT 0 400
+SELECT 82
+ changed_details | affected_groups | upserted_groups | deleted_groups 
+-----------------+-----------------+-----------------+----------------
+             400 |              82 |              82 |              0
+(1 row)
+
+COMMIT
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+BEGIN
+DO
+PASS: mart key and group metrics match ODS
+ groups | characters | appearances 
+--------+------------+-------------
+     82 |        400 |         825
+(1 row)
+
+  location_name   | status  | character_count | episode_count_sum 
+------------------+---------+-----------------+-------------------
+ Abadango         | Alive   |               1 |                 1
+ Citadel of Ricks | Alive   |              24 |               132
+ Citadel of Ricks | Dead    |              21 |                26
+ Citadel of Ricks | unknown |              20 |                25
+(4 rows)
+
+COMMIT
+[2026-12-13T15:31:04.230+0000] {__init__.py:43} INFO - Loaded API auth backend: airflow.api.auth.backend.session
+                   |                |                   | data_interval_star |                   |          |                  | last_scheduling_de |                   |          |            |       
+conf               | dag_id         | dag_run_id        | t                  | data_interval_end | end_date | external_trigger | cision             | logical_date      | run_type | start_date | state 
+===================+================+===================+====================+===================+==========+==================+====================+===================+==========+============+=======
+{'batch_id':       | characters_etl | hw3_batch_002_179 | 2026-12-13         | 2026-12-13        | None     | True             | None               | 2026-12-13        | manual   | None       | queued
+'batch_002'}       |                | 7175863_69252     | 15:31:04+00:00     | 15:31:04+00:00    |          |                  |                    | 15:31:04+00:00    |          |            |       
+                                                                                                                                                                                                        
+hw3_batch_002_1797175863_69252: success
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+LOCK TABLE
+CREATE INDEX
+SELECT 826
+ALTER TABLE
+SELECT 428
+SELECT 90
+DELETE 0
+INSERT 0 428
+SELECT 90
+ changed_details | affected_groups | upserted_groups | deleted_groups 
+-----------------+-----------------+-----------------+----------------
+             428 |              90 |              90 |              0
+(1 row)
+
+COMMIT
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+BEGIN
+DO
+PASS: mart key and group metrics match ODS
+ groups | characters | appearances 
+--------+------------+-------------
+    153 |        826 |        1267
+(1 row)
+
+       location_name        | status  | character_count | episode_count_sum 
+----------------------------+---------+-----------------+-------------------
+ Abadango                   | Alive   |               1 |                 1
+ Citadel of Ricks           | Alive   |              35 |                93
+ Citadel of Ricks           | Dead    |              36 |                41
+ Citadel of Ricks           | unknown |              28 |                33
+ Earth (Homework Dimension) | Alive   |               1 |                 1
+ Earth (Homework Dimension) | Dead    |               1 |                51
+(6 rows)
+
+COMMIT
+[2026-12-13T15:31:16.422+0000] {__init__.py:43} INFO - Loaded API auth backend: airflow.api.auth.backend.session
+                   |                |                   | data_interval_star |                   |          |                  | last_scheduling_de |                   |          |            |       
+conf               | dag_id         | dag_run_id        | t                  | data_interval_end | end_date | external_trigger | cision             | logical_date      | run_type | start_date | state 
+===================+================+===================+====================+===================+==========+==================+====================+===================+==========+============+=======
+{'batch_id':       | characters_etl | hw3_batch_002_179 | 2026-12-13         | 2026-12-13        | None     | True             | None               | 2026-12-13        | manual   | None       | queued
+'batch_002'}       |                | 7175875_69298     | 15:31:16+00:00     | 15:31:16+00:00    |          |                  |                    | 15:31:16+00:00    |          |            |       
+                                                                                                                                                                                                        
+hw3_batch_002_1797175875_69298: success
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+LOCK TABLE
+CREATE INDEX
+SELECT 826
+ALTER TABLE
+SELECT 0
+SELECT 0
+DELETE 0
+INSERT 0 0
+SELECT 0
+ changed_details | affected_groups | upserted_groups | deleted_groups 
+-----------------+-----------------+-----------------+----------------
+               0 |               0 |               0 |              0
+(1 row)
+
+COMMIT
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+BEGIN
+DO
+PASS: mart key and group metrics match ODS
+ groups | characters | appearances 
+--------+------------+-------------
+    153 |        826 |        1267
+(1 row)
+
+       location_name        | status  | character_count | episode_count_sum 
+----------------------------+---------+-----------------+-------------------
+ Abadango                   | Alive   |               1 |                 1
+ Citadel of Ricks           | Alive   |              35 |                93
+ Citadel of Ricks           | Dead    |              36 |                41
+ Citadel of Ricks           | unknown |              28 |                33
+ Earth (Homework Dimension) | Alive   |               1 |                 1
+ Earth (Homework Dimension) | Dead    |               1 |                51
+(6 rows)
+
+COMMIT
+[2026-12-13T15:31:27.359+0000] {__init__.py:43} INFO - Loaded API auth backend: airflow.api.auth.backend.session
+                   |                |                   | data_interval_star |                   |          |                  | last_scheduling_de |                   |          |            |       
+conf               | dag_id         | dag_run_id        | t                  | data_interval_end | end_date | external_trigger | cision             | logical_date      | run_type | start_date | state 
+===================+================+===================+====================+===================+==========+==================+====================+===================+==========+============+=======
+{'batch_id':       | characters_etl | hw3_batch_001_179 | 2026-12-13         | 2026-12-13        | None     | True             | None               | 2026-12-13        | manual   | None       | queued
+'batch_001'}       |                | 7175886_69205     | 15:31:27+00:00     | 15:31:27+00:00    |          |                  |                    | 15:31:27+00:00    |          |            |       
+                                                                                                                                                                                                        
+hw3_batch_001_1797175886_69205: success
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+LOCK TABLE
+CREATE INDEX
+SELECT 826
+ALTER TABLE
+SELECT 0
+SELECT 0
+DELETE 0
+INSERT 0 0
+SELECT 0
+ changed_details | affected_groups | upserted_groups | deleted_groups 
+-----------------+-----------------+-----------------+----------------
+               0 |               0 |               0 |              0
+(1 row)
+
+COMMIT
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+BEGIN
+DO
+PASS: mart key and group metrics match ODS
+ groups | characters | appearances 
+--------+------------+-------------
+    153 |        826 |        1267
+(1 row)
+
+       location_name        | status  | character_count | episode_count_sum 
+----------------------------+---------+-----------------+-------------------
+ Abadango                   | Alive   |               1 |                 1
+ Citadel of Ricks           | Alive   |              35 |                93
+ Citadel of Ricks           | Dead    |              36 |                41
+ Citadel of Ricks           | unknown |              28 |                33
+ Earth (Homework Dimension) | Alive   |               1 |                 1
+ Earth (Homework Dimension) | Dead    |               1 |                51
+(6 rows)
+
+COMMIT

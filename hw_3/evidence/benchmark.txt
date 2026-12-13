@@ -1,0 +1,146 @@
+SET
+SET
+SET
+SELECT 165200
+VACUUM
+ benchmark_rows 
+----------------
+         165200
+(1 row)
+
+PREPARE
+BEFORE: warm-up and five measured executions
+ character_count | episode_count_sum 
+-----------------+-------------------
+             200 |             10200
+(1 row)
+
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=3737.61..3737.62 rows=1 width=16) (actual time=3.794..3.794 rows=1 loops=1)
+   Buffers: local hit=1259
+   ->  Seq Scan on benchmark_details d  (cost=0.00..3737.00 rows=121 width=4) (actual time=0.012..3.783 rows=200 loops=1)
+         Filter: ((location_name = 'Earth (Homework Dimension)'::text) AND (status = 'Dead'::text))
+         Rows Removed by Filter: 165000
+         Buffers: local hit=1259
+ Planning Time: 0.030 ms
+ Execution Time: 3.801 ms
+(8 rows)
+
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=3737.61..3737.62 rows=1 width=16) (actual time=3.825..3.826 rows=1 loops=1)
+   Buffers: local hit=1259
+   ->  Seq Scan on benchmark_details d  (cost=0.00..3737.00 rows=121 width=4) (actual time=0.012..3.812 rows=200 loops=1)
+         Filter: ((location_name = 'Earth (Homework Dimension)'::text) AND (status = 'Dead'::text))
+         Rows Removed by Filter: 165000
+         Buffers: local hit=1259
+ Planning Time: 0.028 ms
+ Execution Time: 3.833 ms
+(8 rows)
+
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=3737.61..3737.62 rows=1 width=16) (actual time=3.988..3.988 rows=1 loops=1)
+   Buffers: local hit=1259
+   ->  Seq Scan on benchmark_details d  (cost=0.00..3737.00 rows=121 width=4) (actual time=0.012..3.975 rows=200 loops=1)
+         Filter: ((location_name = 'Earth (Homework Dimension)'::text) AND (status = 'Dead'::text))
+         Rows Removed by Filter: 165000
+         Buffers: local hit=1259
+ Planning Time: 0.036 ms
+ Execution Time: 3.997 ms
+(8 rows)
+
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=3737.61..3737.62 rows=1 width=16) (actual time=3.886..3.886 rows=1 loops=1)
+   Buffers: local hit=1259
+   ->  Seq Scan on benchmark_details d  (cost=0.00..3737.00 rows=121 width=4) (actual time=0.013..3.872 rows=200 loops=1)
+         Filter: ((location_name = 'Earth (Homework Dimension)'::text) AND (status = 'Dead'::text))
+         Rows Removed by Filter: 165000
+         Buffers: local hit=1259
+ Planning Time: 0.082 ms
+ Execution Time: 3.900 ms
+(8 rows)
+
+                                                        QUERY PLAN                                                        
+--------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=3737.61..3737.62 rows=1 width=16) (actual time=4.634..4.634 rows=1 loops=1)
+   Buffers: local hit=1259
+   ->  Seq Scan on benchmark_details d  (cost=0.00..3737.00 rows=121 width=4) (actual time=0.013..4.614 rows=200 loops=1)
+         Filter: ((location_name = 'Earth (Homework Dimension)'::text) AND (status = 'Dead'::text))
+         Rows Removed by Filter: 165000
+         Buffers: local hit=1259
+ Planning Time: 0.044 ms
+ Execution Time: 4.646 ms
+(8 rows)
+
+CREATE INDEX
+VACUUM
+AFTER: warm-up and five measured executions
+ character_count | episode_count_sum 
+-----------------+-------------------
+             200 |             10200
+(1 row)
+
+PASS: identical aggregate results
+                                                                                         QUERY PLAN                                                                                          
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=7.69..7.70 rows=1 width=16) (actual time=0.025..0.026 rows=1 loops=1)
+   Buffers: local hit=5
+   ->  Index Only Scan using benchmark_details_location_name_status_episode_count_idx on benchmark_details d  (cost=0.42..7.04 rows=131 width=4) (actual time=0.009..0.019 rows=200 loops=1)
+         Index Cond: ((location_name = 'Earth (Homework Dimension)'::text) AND (status = 'Dead'::text))
+         Heap Fetches: 0
+         Buffers: local hit=5
+ Planning Time: 0.029 ms
+ Execution Time: 0.031 ms
+(8 rows)
+
+                                                                                         QUERY PLAN                                                                                          
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=7.69..7.70 rows=1 width=16) (actual time=0.023..0.023 rows=1 loops=1)
+   Buffers: local hit=5
+   ->  Index Only Scan using benchmark_details_location_name_status_episode_count_idx on benchmark_details d  (cost=0.42..7.04 rows=131 width=4) (actual time=0.007..0.016 rows=200 loops=1)
+         Index Cond: ((location_name = 'Earth (Homework Dimension)'::text) AND (status = 'Dead'::text))
+         Heap Fetches: 0
+         Buffers: local hit=5
+ Planning Time: 0.025 ms
+ Execution Time: 0.028 ms
+(8 rows)
+
+                                                                                         QUERY PLAN                                                                                          
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=7.69..7.70 rows=1 width=16) (actual time=0.021..0.021 rows=1 loops=1)
+   Buffers: local hit=5
+   ->  Index Only Scan using benchmark_details_location_name_status_episode_count_idx on benchmark_details d  (cost=0.42..7.04 rows=131 width=4) (actual time=0.005..0.015 rows=200 loops=1)
+         Index Cond: ((location_name = 'Earth (Homework Dimension)'::text) AND (status = 'Dead'::text))
+         Heap Fetches: 0
+         Buffers: local hit=5
+ Planning Time: 0.017 ms
+ Execution Time: 0.024 ms
+(8 rows)
+
+                                                                                         QUERY PLAN                                                                                          
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=7.69..7.70 rows=1 width=16) (actual time=0.020..0.020 rows=1 loops=1)
+   Buffers: local hit=5
+   ->  Index Only Scan using benchmark_details_location_name_status_episode_count_idx on benchmark_details d  (cost=0.42..7.04 rows=131 width=4) (actual time=0.004..0.014 rows=200 loops=1)
+         Index Cond: ((location_name = 'Earth (Homework Dimension)'::text) AND (status = 'Dead'::text))
+         Heap Fetches: 0
+         Buffers: local hit=5
+ Planning Time: 0.012 ms
+ Execution Time: 0.023 ms
+(8 rows)
+
+                                                                                         QUERY PLAN                                                                                          
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=7.69..7.70 rows=1 width=16) (actual time=0.024..0.024 rows=1 loops=1)
+   Buffers: local hit=5
+   ->  Index Only Scan using benchmark_details_location_name_status_episode_count_idx on benchmark_details d  (cost=0.42..7.04 rows=131 width=4) (actual time=0.006..0.016 rows=200 loops=1)
+         Index Cond: ((location_name = 'Earth (Homework Dimension)'::text) AND (status = 'Dead'::text))
+         Heap Fetches: 0
+         Buffers: local hit=5
+ Planning Time: 0.028 ms
+ Execution Time: 0.029 ms
+(8 rows)
+

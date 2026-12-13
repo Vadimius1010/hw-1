@@ -1,0 +1,28 @@
+name: hw3-bi
+services:
+  superset:
+    build: ./superset
+    environment:
+      SUPERSET_CONFIG_PATH: /app/hw3/superset_config.py
+      SUPERSET_SECRET_KEY: ${SUPERSET_SECRET_KEY:?Create .env}
+      SUPERSET_ADMIN_USERNAME: ${SUPERSET_ADMIN_USERNAME:?Create .env}
+      SUPERSET_ADMIN_PASSWORD: ${SUPERSET_ADMIN_PASSWORD:?Create .env}
+      BI_PASSWORD: ${BI_PASSWORD:?Create .env}
+      WAREHOUSE_DB: ${WAREHOUSE_DB:-hw2}
+    ports:
+      - '127.0.0.1:${SUPERSET_PORT:-13003}:8088'
+    networks: [warehouse]
+    volumes:
+      - metadata:/app/superset_home
+      - ./superset:/app/hw3:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8088/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+networks:
+  warehouse:
+    external: true
+    name: hw3-input_default
+volumes:
+  metadata:

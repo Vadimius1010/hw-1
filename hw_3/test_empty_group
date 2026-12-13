@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+db="hw3_group_test_$$"
+sh warehouse -c "CREATE DATABASE $db"
+trap 'sh warehouse -c "DROP DATABASE $db" >/dev/null' EXIT
+{
+    printf '%s\n' \
+        'CREATE SCHEMA ods;' \
+        'CREATE TABLE ods.characters (id integer PRIMARY KEY, location_name text, status text, episode_count integer);' \
+        "INSERT INTO ods.characters VALUES (1, 'Old', 'Alive', 5), (2, 'New', 'Alive', 1);"
+    cat sql/refresh.sql
+    printf '%s\n' "UPDATE ods.characters SET location_name = 'New' WHERE id = 1;"
+    cat sql/refresh.sql
+    printf '%s\n' \
+        'DO $$ BEGIN' \
+        "IF EXISTS (SELECT 1 FROM dm.characters_by_location_status WHERE location_name = 'Old')" \
+        "OR NOT EXISTS (SELECT 1 FROM dm.characters_by_location_status WHERE location_name = 'New' AND character_count = 2 AND episode_count_sum = 6)" \
+        "THEN RAISE EXCEPTION 'Group move failed'; END IF;" \
+        'END $$;'
+    cat sql/check.sql
+} | sh warehouse -d "$db"

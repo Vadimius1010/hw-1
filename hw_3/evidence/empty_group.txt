@@ -1,0 +1,77 @@
+CREATE DATABASE
+CREATE SCHEMA
+CREATE TABLE
+INSERT 0 2
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+LOCK TABLE
+CREATE INDEX
+SELECT 2
+ALTER TABLE
+SELECT 2
+SELECT 2
+DELETE 0
+INSERT 0 2
+SELECT 2
+ changed_details | affected_groups | upserted_groups | deleted_groups 
+-----------------+-----------------+-----------------+----------------
+               2 |               2 |               2 |              0
+(1 row)
+
+COMMIT
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+UPDATE 1
+ pg_advisory_lock 
+------------------
+ 
+(1 row)
+
+BEGIN
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+LOCK TABLE
+CREATE INDEX
+SELECT 2
+ALTER TABLE
+SELECT 1
+SELECT 2
+DELETE 0
+INSERT 0 1
+SELECT 2
+ changed_details | affected_groups | upserted_groups | deleted_groups 
+-----------------+-----------------+-----------------+----------------
+               1 |               2 |               1 |              1
+(1 row)
+
+COMMIT
+ pg_advisory_unlock 
+--------------------
+ t
+(1 row)
+
+DO
+BEGIN
+DO
+PASS: mart key and group metrics match ODS
+ groups | characters | appearances 
+--------+------------+-------------
+      1 |          2 |           6
+(1 row)
+
+ location_name | status | character_count | episode_count_sum 
+---------------+--------+-----------------+-------------------
+(0 rows)
+
+COMMIT

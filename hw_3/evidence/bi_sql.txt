@@ -1,0 +1,11 @@
+ characters | appearances 
+------------+-------------
+          2 |          52
+(1 row)
+
+ status | characters 
+--------+------------
+ Alive  |          1
+ Dead   |          1
+(2 rows)
+

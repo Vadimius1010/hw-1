@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+batch=${1:?Specify batch_001 or batch_002}
+case "$batch" in batch_001|batch_002) ;; *) exit 2 ;; esac
+run_id="hw3_${batch}_$(date +%s)_$$"
+sh input exec -T airflow-scheduler airflow dags trigger characters_etl \
+  --run-id "$run_id" --conf "{\"batch_id\":\"$batch\"}"
+# Airflow CLI waits on a logical date, not the custom run ID.
+sh input exec -T airflow-scheduler /home/airflow/.local/bin/python - "$run_id" <<'PY'
+import sys
+import time
+from airflow.models import DagRun
+from airflow.utils.session import create_session
+
+for _ in range(90):
+    with create_session() as session:
+        run = session.query(DagRun).filter_by(dag_id="characters_etl", run_id=sys.argv[1]).one_or_none()
+        state = run.state if run else None
+    if state in ("success", "failed"):
+        print(f"{sys.argv[1]}: {state}")
+        sys.exit(state != "success")
+    time.sleep(2)
+sys.exit("DAG run did not finish in time")
+PY
+sh warehouse < sql/refresh.sql
+sh warehouse < sql/check.sql
